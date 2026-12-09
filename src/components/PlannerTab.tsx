@@ -456,13 +456,13 @@ export const PlannerTab: React.FC<PlannerTabProps> = ({
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={onGoToShopping}
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 transition-colors whitespace-nowrap"
                 >
-                  <ShoppingBasket className="w-4 h-4" />
+                  <ShoppingBasket className="w-4 h-4 shrink-0" />
                   查看自動採買清單
                 </button>
                 <button
@@ -473,12 +473,12 @@ export const PlannerTab: React.FC<PlannerTabProps> = ({
                 >
                   {justSavedPlan ? (
                     <>
-                      <Check className="w-4 h-4 text-[#1F5E4B]" />
+                      <Check className="w-4 h-4 shrink-0 text-[#1F5E4B]" />
                       已存到收藏套餐
                     </>
                   ) : (
                     <>
-                      <Bookmark className="w-4 h-4" />
+                      <Bookmark className="w-4 h-4 shrink-0" />
                       儲存這套菜單
                     </>
                   )}
@@ -528,7 +528,7 @@ export const PlannerTab: React.FC<PlannerTabProps> = ({
                     return (
                       <article
                         key={dish.id}
-                        className="bg-white border border-zinc-200 rounded-2xl p-5 hover:border-zinc-300 transition-colors"
+                        className="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5 hover:border-zinc-300 transition-colors overflow-hidden"
                       >
                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                           <div className="min-w-0 flex-1 space-y-2">
@@ -546,7 +546,7 @@ export const PlannerTab: React.FC<PlannerTabProps> = ({
                               <span>{dish.difficulty}</span>
                               <span aria-hidden="true">·</span>
                               <span className="inline-flex items-center gap-1 tabular-nums">
-                                <Clock className="w-3.5 h-3.5" />
+                                <Clock className="w-3.5 h-3.5 shrink-0" />
                                 {dish.cookTimeMin} 分鐘
                               </span>
                               <span aria-hidden="true">·</span>
@@ -565,84 +565,97 @@ export const PlannerTab: React.FC<PlannerTabProps> = ({
                             <button
                               type="button"
                               onClick={() => onSelectRecipe(dish)}
-                              className="text-left group block"
+                              className="text-left group block max-w-full"
                             >
-                              <h4 className="text-base md:text-lg font-semibold text-zinc-900 group-hover:text-[#1F5E4B] transition-colors">
+                              <h4 className="text-base md:text-lg font-semibold text-zinc-900 group-hover:text-[#1F5E4B] transition-colors break-words">
                                 {dish.name}
                               </h4>
                             </button>
 
-                            <p className="text-sm text-zinc-600 leading-relaxed">{dish.summary}</p>
+                            <p className="text-sm text-zinc-600 leading-relaxed break-words">
+                              {dish.summary}
+                            </p>
 
                             {/* Key Ingredients Plain Text */}
-                            <div className="text-xs text-zinc-500 pt-0.5">
+                            <div className="text-xs text-zinc-500 pt-0.5 break-words">
                               主要食材：{dish.keyIngredients.join('、')}
                             </div>
 
                             {/* Direct Chinese Prep Tutorial Links */}
                             {dish.prepSteps && dish.prepSteps.length > 0 && (
                               <div className="pt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
-                                <span className="text-zinc-500 font-medium">備料影片：</span>
+                                <span className="text-zinc-500 font-medium shrink-0">備料影片：</span>
                                 {dish.prepSteps.map((prep, pIdx) => (
                                   <a
                                     key={pIdx}
                                     href={getPrepStepYouTubeUrl(prep)}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-[#1F5E4B] hover:underline"
+                                    className="inline-flex items-center gap-1 text-[#1F5E4B] hover:underline max-w-full"
                                     title={`${prep.text}（${prep.videoChannel}）`}
                                   >
                                     <PlayCircle className="w-3.5 h-3.5 shrink-0" />
-                                    <span>{prep.videoLabel}</span>
+                                    <span className="break-words">{prep.videoLabel}</span>
                                   </a>
                                 ))}
                               </div>
                             )}
                           </div>
 
-                          {/* Right Actions */}
-                          <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-zinc-100">
-                            <div className="flex items-center gap-1.5">
+                          {/* Responsive Actions: stacked cleanly on mobile, right-aligned on tablet/desktop */}
+                          <div className="w-full sm:w-auto flex flex-col gap-2 sm:items-end pt-3 sm:pt-0 border-t sm:border-t-0 border-zinc-100 shrink-0">
+                            <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={() => onToggleFavorite(dish.id)}
+                                  aria-label={isFav ? '取消收藏' : '加入收藏'}
+                                  title={isFav ? '已收藏' : '收藏食譜'}
+                                  className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border transition-colors ${
+                                    isFav
+                                      ? 'bg-[#1F5E4B]/10 border-[#1F5E4B]/30 text-[#1F5E4B]'
+                                      : 'bg-white border-zinc-200 text-zinc-500 hover:text-zinc-900 hover:border-zinc-300'
+                                  }`}
+                                >
+                                  <Heart className={`w-4 h-4 ${isFav ? 'fill-current' : ''}`} />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => onSwapDish(dish.id)}
+                                  aria-label="單獨更換這道菜"
+                                  title="換一道同類菜色"
+                                  className="min-h-[44px] px-3 flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white text-xs font-medium text-zinc-700 hover:bg-zinc-50 hover:border-zinc-300 transition-colors whitespace-nowrap"
+                                >
+                                  <RefreshCw className="w-3.5 h-3.5 shrink-0" />
+                                  換這道
+                                </button>
+                              </div>
+
+                              {/* Mobile Primary Detail CTA right on row 1 */}
                               <button
                                 type="button"
-                                onClick={() => onToggleFavorite(dish.id)}
-                                aria-label={isFav ? '取消收藏' : '加入收藏'}
-                                title={isFav ? '已收藏' : '收藏食譜'}
-                                className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border transition-colors ${
-                                  isFav
-                                    ? 'bg-[#1F5E4B]/10 border-[#1F5E4B]/30 text-[#1F5E4B]'
-                                    : 'bg-white border-zinc-200 text-zinc-500 hover:text-zinc-900 hover:border-zinc-300'
-                                }`}
+                                onClick={() => onSelectRecipe(dish)}
+                                className="sm:hidden flex-1 min-h-[44px] px-3.5 rounded-xl text-xs font-medium text-[#1F5E4B] bg-[#1F5E4B]/10 hover:bg-[#1F5E4B]/15 transition-colors inline-flex items-center justify-center whitespace-nowrap"
                               >
-                                <Heart className={`w-4 h-4 ${isFav ? 'fill-current' : ''}`} />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => onSwapDish(dish.id)}
-                                aria-label="單獨更換這道菜"
-                                title="換一道同類菜色"
-                                className="min-h-[44px] px-3 flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white text-xs font-medium text-zinc-700 hover:bg-zinc-50 hover:border-zinc-300 transition-colors whitespace-nowrap"
-                              >
-                                <RefreshCw className="w-3.5 h-3.5" />
-                                換這道
+                                備料與步驟
                               </button>
                             </div>
 
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 w-full sm:w-auto min-w-0">
                               <a
                                 href={ytUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl text-xs font-medium text-zinc-700 bg-zinc-100 hover:bg-zinc-200 transition-colors whitespace-nowrap"
+                                className="flex-1 sm:flex-initial min-w-0 max-w-full inline-flex items-center justify-center gap-1.5 min-h-[42px] sm:min-h-[40px] px-3 rounded-xl text-xs font-medium text-zinc-700 bg-zinc-100 hover:bg-zinc-200 transition-colors"
                               >
-                                <PlayCircle className="w-3.5 h-3.5 text-zinc-800" />
-                                中文教學 ({dish.youtube.channel})
-                                <ExternalLink className="w-3 h-3 opacity-60" />
+                                <PlayCircle className="w-3.5 h-3.5 text-zinc-800 shrink-0" />
+                                <span className="truncate">中文教學 ({dish.youtube.channel})</span>
+                                <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
                               </a>
                               <button
                                 type="button"
                                 onClick={() => onSelectRecipe(dish)}
-                                className="inline-flex items-center min-h-[40px] px-3.5 rounded-xl text-xs font-medium text-[#1F5E4B] bg-[#1F5E4B]/10 hover:bg-[#1F5E4B]/15 transition-colors whitespace-nowrap"
+                                className="hidden sm:inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-xl text-xs font-medium text-[#1F5E4B] bg-[#1F5E4B]/10 hover:bg-[#1F5E4B]/15 transition-colors whitespace-nowrap shrink-0"
                               >
                                 備料與步驟
                               </button>

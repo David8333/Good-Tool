@@ -141,7 +141,7 @@ export const DataTransferTab: React.FC<DataTransferTabProps> = ({
                 <button
                   type="button"
                   onClick={() => setJsonImportMode('merge')}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`min-h-[38px] px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-colors ${
                     jsonImportMode === 'merge'
                       ? 'bg-white text-zinc-900 shadow-xs'
                       : 'text-zinc-600 hover:text-zinc-900'
@@ -152,7 +152,7 @@ export const DataTransferTab: React.FC<DataTransferTabProps> = ({
                 <button
                   type="button"
                   onClick={() => setJsonImportMode('replace')}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`min-h-[38px] px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-colors ${
                     jsonImportMode === 'replace'
                       ? 'bg-white text-zinc-900 shadow-xs'
                       : 'text-zinc-600 hover:text-zinc-900'
@@ -164,13 +164,13 @@ export const DataTransferTab: React.FC<DataTransferTabProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-zinc-100">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-4 border-t border-zinc-100">
             <button
               type="button"
               onClick={onExportJson}
               className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
             >
-              <Download className="w-4 h-4" />
+              <Download className="w-4 h-4 shrink-0" />
               匯出 JSON 備份
             </button>
             <button
@@ -178,7 +178,7 @@ export const DataTransferTab: React.FC<DataTransferTabProps> = ({
               onClick={() => jsonInputRef.current?.click()}
               className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-white text-zinc-800 border border-zinc-300 text-sm font-medium hover:bg-zinc-50 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
             >
-              <Upload className="w-4 h-4" />
+              <Upload className="w-4 h-4 shrink-0" />
               匯入 JSON 檔案
             </button>
             <input
@@ -211,13 +211,13 @@ export const DataTransferTab: React.FC<DataTransferTabProps> = ({
           </div>
 
           <div className="space-y-2.5 pt-4 border-t border-zinc-100">
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <button
                 type="button"
                 onClick={onExportExcel}
                 className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1F5E4B] text-white text-sm font-medium hover:bg-[#194d3d] transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
               >
-                <Download className="w-4 h-4" />
+                <Download className="w-4 h-4 shrink-0" />
                 匯出 Excel (.xlsx)
               </button>
               <button
@@ -225,7 +225,7 @@ export const DataTransferTab: React.FC<DataTransferTabProps> = ({
                 onClick={() => excelInputRef.current?.click()}
                 className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-white text-zinc-800 border border-zinc-300 text-sm font-medium hover:bg-zinc-50 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
               >
-                <Upload className="w-4 h-4" />
+                <Upload className="w-4 h-4 shrink-0" />
                 匯入 Excel (.xlsx)
               </button>
               <input

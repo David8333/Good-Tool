@@ -293,16 +293,27 @@ export const AddRecipeModal: React.FC<AddRecipeModalProps> = ({ open, onClose, o
                 新增食材
               </button>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {ingredients.map((item, idx) => (
-                <div key={idx} className="grid grid-cols-12 gap-2 items-center">
+                <div
+                  key={idx}
+                  className="grid grid-cols-12 gap-2 items-center p-2.5 sm:p-0 rounded-xl sm:rounded-none bg-zinc-50 sm:bg-transparent border border-zinc-200 sm:border-0"
+                >
                   <input
                     type="text"
                     placeholder="食材名稱"
                     value={item.name}
                     onChange={(e) => updateIngredient(idx, { name: e.target.value })}
-                    className="col-span-4 h-10 px-2.5 rounded-lg border border-zinc-300 text-sm focus:outline-none focus:border-[#1F5E4B]"
+                    className="col-span-10 sm:col-span-4 h-10 px-2.5 rounded-lg border border-zinc-300 bg-white text-sm focus:outline-none focus:border-[#1F5E4B]"
                   />
+                  <button
+                    type="button"
+                    onClick={() => removeIngredientRow(idx)}
+                    aria-label="移除這行食材"
+                    className="col-span-2 sm:col-span-1 sm:order-last h-10 flex items-center justify-center text-zinc-400 hover:text-red-600"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
                   <input
                     type="number"
                     step="0.25"
@@ -310,19 +321,19 @@ export const AddRecipeModal: React.FC<AddRecipeModalProps> = ({ open, onClose, o
                     placeholder="量"
                     value={item.amount}
                     onChange={(e) => updateIngredient(idx, { amount: Number(e.target.value) })}
-                    className="col-span-2 h-10 px-2 rounded-lg border border-zinc-300 text-sm tabular-nums focus:outline-none focus:border-[#1F5E4B]"
+                    className="col-span-3 sm:col-span-2 h-10 px-2 rounded-lg border border-zinc-300 bg-white text-sm tabular-nums focus:outline-none focus:border-[#1F5E4B]"
                   />
                   <input
                     type="text"
                     placeholder="單位"
                     value={item.unit}
                     onChange={(e) => updateIngredient(idx, { unit: e.target.value })}
-                    className="col-span-2 h-10 px-2 rounded-lg border border-zinc-300 text-sm focus:outline-none focus:border-[#1F5E4B]"
+                    className="col-span-3 sm:col-span-2 h-10 px-2 rounded-lg border border-zinc-300 bg-white text-sm focus:outline-none focus:border-[#1F5E4B]"
                   />
                   <select
                     value={item.aisle}
                     onChange={(e) => updateIngredient(idx, { aisle: e.target.value as AisleCategory })}
-                    className="col-span-3 h-10 px-1.5 rounded-lg border border-zinc-300 text-xs bg-white focus:outline-none focus:border-[#1F5E4B]"
+                    className="col-span-6 sm:col-span-3 h-10 px-2 rounded-lg border border-zinc-300 text-xs bg-white focus:outline-none focus:border-[#1F5E4B]"
                   >
                     {AISLE_ORDER.map((a) => (
                       <option key={a} value={a}>
@@ -330,14 +341,6 @@ export const AddRecipeModal: React.FC<AddRecipeModalProps> = ({ open, onClose, o
                       </option>
                     ))}
                   </select>
-                  <button
-                    type="button"
-                    onClick={() => removeIngredientRow(idx)}
-                    aria-label="移除這行食材"
-                    className="col-span-1 h-10 flex items-center justify-center text-zinc-400 hover:text-red-600"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
                 </div>
               ))}
             </div>

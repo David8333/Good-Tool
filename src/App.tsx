@@ -508,10 +508,10 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#18181B] flex flex-col">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#FAFAFA] text-[#18181B] flex flex-col">
       {/* Top Bar Contract: Single row, 3 clean zones on Desktop; compact 52px header on Mobile */}
-      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-zinc-200">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 h-13 md:h-16 flex items-center justify-between gap-8">
+      <header className="sticky top-0 z-30 w-full bg-white/90 backdrop-blur-md border-b border-zinc-200">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 h-13 md:h-16 flex items-center justify-between gap-3 md:gap-8">
           {/* Zone 1: Brand Wordmark (single text element, no badges or subtitles) */}
           <button
             type="button"
@@ -680,7 +680,7 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-xs md:text-sm font-medium shadow-lg whitespace-nowrap"
+          className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-xs md:text-sm font-medium shadow-lg text-center"
         >
           {toast}
         </div>

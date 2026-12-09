@@ -1,11 +1,25 @@
-<div align="center">
+# 日日開煮 — 台灣家常隨機配餐與採買清單
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+專為廚藝新手設計的現代簡約隨機配餐工具，針對台灣全聯與傳統市場常見食材打造，支援手機、平板與電腦操作，可直接部署至 GitHub 與 Vercel。
 
-  <h1>Built with AI Studio</h2>
+## 主要功能
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **360 道等量食譜庫與全肉類主菜**：收錄中式 120 道、日式 120 道、西式 120 道（每風格皆為 50 道肉類主菜 + 40 道配菜 + 30 道湯品），依 1～8 人與食量自動換算建議幾菜幾湯與食材份量。
+- **冰箱現有食材優先配對**：勾選台灣常見食材（雞腿排、豬肉片、牛五花、雞蛋、番茄、高麗菜、豆腐等）優先推薦合適食譜。
+- **全中文頻道料理與備料教學影片**：每道食譜與每一個備料步驟皆直接對應說中文的熱門 YouTube 教學頻道（包含阿慶師、詹姆士、MASAの料理ABC、菜單研究所、料理123、克里斯餐桌、美食作家王剛、小高姐等）。
+- **自動合併採買清單**：跨菜色自動加總相同食材並依超市動線分類，支援勾選進度、隱藏常備調味、一鍵複製給 LINE 與手動補買。
+- **食譜收藏與私房菜**：支援分頁與肉類篩選、收藏喜愛食譜、儲存整套菜單以便下次一鍵套用，並可自由新增自訂食譜。
+- **JSON 與 Excel（.xlsx）匯出匯入**：支援完整 JSON 備份還原，以及多工作表 Excel 匯出、空白範本下載與批次匯入。
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 本機開發
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+## 上傳 GitHub 並部署至 Vercel
+
+1. 將本專案推送至你的 GitHub Repository。
+2. 前往 [Vercel](https://vercel.com/) 點選 **Add New Project** 並匯入該 GitHub 專案。
+3. 本專案已內建 `vercel.json` 與 Vite 設定（Build Command：`npm run build`，Output Directory：`dist`），無須設定環境變數即可直接部署上線。

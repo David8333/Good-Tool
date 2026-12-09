@@ -1,0 +1,6 @@
+{
+  "name": "日日開煮 — 台灣家常隨機配餐與採買清單",
+  "description": "專為廚藝新手設計的台灣家常隨機配餐工具，支援中式、日式、西式料理與人數食量自動換算幾菜幾湯、YouTube 教學連結、自動採買清單、食譜收藏與 JSON / Excel 匯出匯入。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

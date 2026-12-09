@@ -11,6 +11,7 @@ import {
   PrepStep,
   Recipe,
 } from '../types/recipe';
+import { normalizeDishNameForYouTube } from '../utils/youtubeQuery';
 
 interface AddRecipeModalProps {
   open: boolean;
@@ -89,15 +90,15 @@ export const AddRecipeModal: React.FC<AddRecipeModalProps> = ({ open, onClose, o
         ? prepLines.map((line) => ({
             text: line,
             videoLabel: line.length > 14 ? `${line.slice(0, 14)}…` : line,
-            videoChannel: ytChannel.trim() || '中文料理教學頻道',
-            videoQuery: `${line} 備料 教學 中文`,
+            videoChannel: ytChannel.trim() || '中文備料教學',
+            videoQuery: `${line.slice(0, 18)} 教學`,
           }))
         : [
             {
               text: `${validIngredients[0].name}洗淨並依食譜切成適當大小。`,
               videoLabel: `${validIngredients[0].name}前處理備料`,
-              videoChannel: ytChannel.trim() || '中文料理教學頻道',
-              videoQuery: `${validIngredients[0].name} 備料 處理 教學 中文`,
+              videoChannel: ytChannel.trim() || '中文備料教學',
+              videoQuery: `${validIngredients[0].name} 處理 切法 教學`,
             },
           ];
 
@@ -108,6 +109,7 @@ export const AddRecipeModal: React.FC<AddRecipeModalProps> = ({ open, onClose, o
 
     const ytTrim = ytUrlOrQuery.trim();
     const isUrl = /^https?:\/\//i.test(ytTrim);
+    const defaultQuery = normalizeDishNameForYouTube(trimmedName);
 
     const newRecipe: Recipe = {
       id: `custom-${Date.now()}`,
@@ -125,9 +127,9 @@ export const AddRecipeModal: React.FC<AddRecipeModalProps> = ({ open, onClose, o
       steps: steps.length > 0 ? steps : ['備妥所需食材並洗淨。', '依序下鍋烹調至熟透即可上桌。'],
       beginnerTip: beginnerTip.trim() || '可依家中口味彈性微調鹹淡。',
       youtube: {
-        channel: ytChannel.trim() || '中文料理教學搜尋',
-        title: `${trimmedName} 中文教學影片`,
-        searchQuery: isUrl ? `${trimmedName} 教學 中文` : ytTrim || `${trimmedName} 教學 新手 中文`,
+        channel: ytChannel.trim() || 'YouTube 中文做法',
+        title: `${trimmedName}｜中文教學影片`,
+        searchQuery: isUrl ? defaultQuery : ytTrim || defaultQuery,
         customUrl: isUrl ? ytTrim : undefined,
       },
       isCustom: true,

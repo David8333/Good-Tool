@@ -8,6 +8,11 @@ import {
   Recipe,
   ShoppingListItem,
 } from '../types/recipe';
+import {
+  buildYouTubeVideoSearchUrl,
+  getBaseDishQuery,
+  normalizeDishNameForYouTube,
+} from './youtubeQuery';
 
 export interface ComboRecommendation {
   mainCount: number;
@@ -147,16 +152,26 @@ export function getYouTubeUrl(recipe: Recipe): string {
   if (recipe.youtube.customUrl && /^https?:\/\//i.test(recipe.youtube.customUrl.trim())) {
     return recipe.youtube.customUrl.trim();
   }
-  const query = recipe.youtube.searchQuery || `${recipe.name} 教學 中文`;
-  return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+  const query =
+    recipe.youtube.searchQuery?.trim() || normalizeDishNameForYouTube(recipe.name, recipe.id);
+  return buildYouTubeVideoSearchUrl(query);
+}
+
+export function getBaseDishYouTubeUrl(recipe: Recipe): string {
+  return buildYouTubeVideoSearchUrl(getBaseDishQuery(recipe.name, recipe.id));
+}
+
+export function getChannelYouTubeUrl(recipe: Recipe, channelKeyword: string): string {
+  const base = getBaseDishQuery(recipe.name, recipe.id);
+  return buildYouTubeVideoSearchUrl(`${channelKeyword} ${base}`);
 }
 
 export function getPrepStepYouTubeUrl(prep: PrepStep): string {
   if (prep.customUrl && /^https?:\/\//i.test(prep.customUrl.trim())) {
     return prep.customUrl.trim();
   }
-  const query = prep.videoQuery || `${prep.videoLabel} 備料 教學 中文`;
-  return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+  const query = prep.videoQuery?.trim() || `${prep.videoLabel} 教學`;
+  return buildYouTubeVideoSearchUrl(query);
 }
 
 function ingredientMatchesPreference(recipe: Recipe, preferredIngredients: string[]): number {

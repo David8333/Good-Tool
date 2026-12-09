@@ -21,6 +21,7 @@ import {
   ShoppingListItem,
 } from '../types/recipe';
 import { formatAmount, getYouTubeUrl } from './mealPlanner';
+import { normalizeDishNameForYouTube } from './youtubeQuery';
 
 function getTodayDateString(): string {
   const d = new Date();
@@ -258,8 +259,8 @@ export function downloadExcelTemplate(): void {
       備料步驟: '去骨雞腿排擦乾水分並劃刀斷筋 | 蒜頭拍扁去皮切片',
       做法步驟: '雞皮朝下免放油中小火煎 6 分鐘逼出雞油 | 翻面煎熟並下蒜片爆香 | 撒鹽與黑胡椒切塊上桌',
       新手小撇步: '下鍋前用廚房紙巾把表面水分擦乾，煎起來最不會噴油且外皮酥脆。',
-      YouTube頻道: '阿慶師',
-      YouTube連結或關鍵字: '阿慶師 香煎雞腿排 教學 中文',
+      YouTube頻道: 'YouTube 中文做法',
+      YouTube連結或關鍵字: '香煎雞腿排 做法',
       已收藏: '是',
     },
   ];
@@ -427,15 +428,15 @@ export async function importFromExcel(file: File, existingBuiltinIds: Set<string
             ? rawPrepLines.map((line) => ({
                 text: line,
                 videoLabel: line.length > 14 ? `${line.slice(0, 14)}…` : line,
-                videoChannel: channelName,
-                videoQuery: `${line} 備料 教學 中文`,
+                videoChannel: '中文備料教學',
+                videoQuery: `${line.slice(0, 18)} 教學`,
               }))
             : [
                 {
                   text: `${ingredients[0]?.name || name}洗淨並切妥備用。`,
                   videoLabel: `${ingredients[0]?.name || name}備料教學`,
-                  videoChannel: channelName,
-                  videoQuery: `${ingredients[0]?.name || name} 備料 教學 中文`,
+                  videoChannel: '中文備料教學',
+                  videoQuery: `${ingredients[0]?.name || name} 處理 切法 教學`,
                 },
               ];
 
@@ -445,6 +446,7 @@ export async function importFromExcel(file: File, existingBuiltinIds: Set<string
           .filter(Boolean);
         const ytRaw = String(row['YouTube連結或關鍵字'] || row['YouTube教學連結'] || '').trim();
         const isUrl = /^https?:\/\//i.test(ytRaw);
+        const defaultQuery = normalizeDishNameForYouTube(name);
 
         const customRecipe: Recipe = {
           id,
@@ -471,9 +473,9 @@ export async function importFromExcel(file: File, existingBuiltinIds: Set<string
           steps: steps.length > 0 ? steps : ['備妥所需食材並洗淨切塊。', '依個人口味烹調至熟透即可上桌。'],
           beginnerTip: String(row['新手小撇步'] || '可依家中人數自由調整調味比例。').trim(),
           youtube: {
-            channel: channelName,
-            title: `${name} 中文教學影片`,
-            searchQuery: isUrl ? `${name} 教學 中文` : ytRaw || `${name} 教學 新手 中文`,
+            channel: channelName || 'YouTube 中文做法',
+            title: `${name}｜中文教學影片`,
+            searchQuery: isUrl ? defaultQuery : ytRaw || defaultQuery,
             customUrl: isUrl ? ytRaw : undefined,
           },
           isCustom: true,

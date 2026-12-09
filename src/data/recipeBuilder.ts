@@ -8,6 +8,10 @@ import {
   Recipe,
 } from '../types/recipe';
 import { makePrepStep, PrepSkillKey } from './prepVideoLibrary';
+import {
+  getDisplayChannelForRecipe,
+  normalizeDishNameForYouTube,
+} from '../utils/youtubeQuery';
 
 export type IngredientTuple = [
   name: string,
@@ -110,9 +114,9 @@ export function buildCuisineRecipes(
       steps: spec.steps,
       beginnerTip: spec.tip,
       youtube: {
-        channel: spec.channel,
-        title: `${spec.name}｜中文新手教學`,
-        searchQuery: spec.ytQuery ?? `${spec.channel} ${spec.name} 教學 中文`,
+        channel: getDisplayChannelForRecipe(spec.id),
+        title: `${spec.name}｜中文教學影片`,
+        searchQuery: spec.ytQuery ?? normalizeDishNameForYouTube(spec.name, spec.id),
       },
     };
   });
@@ -134,9 +138,9 @@ export function buildCuisineRecipes(
       steps: spec.steps,
       beginnerTip: spec.tip,
       youtube: {
-        channel: spec.channel,
-        title: `${spec.name}｜中文新手教學`,
-        searchQuery: spec.ytQuery ?? `${spec.channel} ${spec.name} 教學 中文`,
+        channel: getDisplayChannelForRecipe(spec.id),
+        title: `${spec.name}｜中文教學影片`,
+        searchQuery: spec.ytQuery ?? normalizeDishNameForYouTube(spec.name, spec.id),
       },
     };
   });
